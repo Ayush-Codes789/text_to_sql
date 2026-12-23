@@ -1,0 +1,13 @@
+{
+  "run_name": "qlora-nf4",
+  "backend": "hf",
+  "model": "/kaggle/working/artifacts/merged_16bit",
+  "mode": "full",
+  "n": 200,
+  "exec_accuracy": 0.52,
+  "error_rate": 0.27,
+  "latency_p50_s": 2.726,
+  "latency_p95_s": 5.318,
+  "avg_prompt_tokens": 256.9,
+  "avg_completion_tokens": 36.5
+}

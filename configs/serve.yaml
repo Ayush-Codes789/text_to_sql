@@ -1,0 +1,10 @@
+model_path: merged_16bit          # merged QLoRA model directory
+served_model_name: text2sql
+port: 8000
+dtype: half                       # T4 has no bf16
+max_model_len: 4096
+gpu_memory_utilization: 0.85
+bench:
+  concurrency: [1, 4, 16]
+  requests: 48
+  max_tokens: 128

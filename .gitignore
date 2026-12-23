@@ -1,0 +1,16 @@
+data/spider/
+data/chroma/
+models/
+text2sql_all_outputs/
+text2sql_results/
+*.zip
+*.gguf
+*.safetensors
+adapter/
+merged*/
+.env
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/

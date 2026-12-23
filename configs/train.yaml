@@ -1,0 +1,20 @@
+base_model: unsloth/Qwen2.5-Coder-1.5B-Instruct   # swap for a 3B model if time and VRAM allow
+max_seq_length: 2048
+load_in_4bit: true
+lora:
+  r: 16
+  alpha: 16
+  dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+train:
+  epochs: 1
+  batch_size: 4
+  grad_accum: 4
+  lr: 2.0e-4
+  warmup_steps: 20
+  weight_decay: 0.01
+  lr_scheduler: linear
+  seed: 3407
+  logging_steps: 20
+data:
+  train_jsonl: data/train.jsonl   # produced by text2sql.training.format_dataset (Spider train only, never dev)

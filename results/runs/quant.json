@@ -1,0 +1,22 @@
+[
+  {
+    "run_name": "base-fp16",
+    "format": "FP16 (base)",
+    "size_gb": null
+  },
+  {
+    "run_name": "qlora-fp16",
+    "format": "FP16 (merged)",
+    "size_gb": 3.1
+  },
+  {
+    "run_name": "qlora-nf4",
+    "format": "NF4 4-bit (in memory)",
+    "size_gb": null
+  },
+  {
+    "run_name": "qlora-gguf-q4km",
+    "format": "GGUF Q4_K_M",
+    "size_gb": 0.99
+  }
+]

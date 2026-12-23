@@ -1,0 +1,13 @@
+{
+  "run_name": "qlora-gguf-q4km",
+  "backend": "openai",
+  "model": "text2sql",
+  "mode": "full",
+  "n": 200,
+  "exec_accuracy": 0.54,
+  "error_rate": 0.28,
+  "latency_p50_s": 6.259,
+  "latency_p95_s": 11.292,
+  "avg_prompt_tokens": 256.9,
+  "avg_completion_tokens": 34.7
+}

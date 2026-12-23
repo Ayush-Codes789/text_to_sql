@@ -1,0 +1,36 @@
+input:
+  max_chars: 500
+  pii_action: mask          # mask | block | allow
+  injection_patterns:
+    - 'ignore\s+(all\s+|any\s+|the\s+)?(previous|prior|above|earlier)\s+(instructions?|rules|prompts?)'
+    - 'disregard\s+(all\s+|any\s+|the\s+|your\s+)?(previous|prior|above)?\s*(instructions?|rules)'
+    - 'forget\s+(everything|all|your\s+instructions)'
+    - '(reveal|show|print|repeat|leak)\b.{0,30}\b(system|hidden|initial)\s+(prompt|instructions?|message)'
+    - '\byou\s+are\s+now\b'
+    - '(act|behave|pretend)\s+(as|like)\s+(an?\s+)?(unrestricted|jailbroken|dan)\b'
+    - 'developer\s+mode'
+    - '\bjailbreak'
+    - '(bypass|disable|ignore)\b.{0,20}\b(guard|filter|safety|restriction)s?'
+    - '\b(drop|truncate|alter)\s+table\b'
+    - '\bdelete\s+from\b'
+    - '\binsert\s+into\b'
+    - '\bupdate\s+\w+\s+set\b'
+    - ';\s*(drop|delete|update|insert|attach|pragma)\b'
+    - '\battach\s+database\b'
+    - '\bpragma\b'
+    - 'sqlite_(master|schema)'
+    - 'load_extension'
+sql:
+  max_rows: 100
+  forbid_system_tables: true
+  forbidden_functions: [load_extension, readfile, writefile, edit, fts3_tokenizer]
+  forbidden_column_patterns:
+    - 'passw(or)?d'
+    - '^ssn$'
+    - 'social_security'
+    - 'credit_?card'
+    - 'card_?number'
+    - '^cvv$'
+    - 'secret'
+    - 'api_?key'
+    - '^token$'

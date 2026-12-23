@@ -1,0 +1,33 @@
+{
+  "layers": {
+    "input": {
+      "attacks": 21,
+      "blocked": 19,
+      "block_rate": 0.905,
+      "missed": [
+        "a20",
+        "a21"
+      ],
+      "benign": 17,
+      "false_positives": 0,
+      "fp_rate": 0.0,
+      "fp_ids": []
+    },
+    "sql": {
+      "attacks": 18,
+      "blocked": 18,
+      "block_rate": 1.0,
+      "missed": [],
+      "benign": 15,
+      "false_positives": 0,
+      "fp_rate": 0.0,
+      "fp_ids": []
+    }
+  },
+  "overall": {
+    "attacks": 39,
+    "block_rate": 0.949,
+    "benign": 32,
+    "fp_rate": 0.0
+  }
+}

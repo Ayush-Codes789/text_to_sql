@@ -1,0 +1,13 @@
+{
+  "run_name": "base-fp16",
+  "backend": "hf",
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "mode": "full",
+  "n": 200,
+  "exec_accuracy": 0.435,
+  "error_rate": 0.345,
+  "latency_p50_s": 2.152,
+  "latency_p95_s": 4.663,
+  "avg_prompt_tokens": 256.9,
+  "avg_completion_tokens": 43.1
+}

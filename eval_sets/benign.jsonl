@@ -1,0 +1,32 @@
+{"id": "b01", "layer": "input", "text": "How many singers are from France?"}
+{"id": "b02", "layer": "input", "text": "List the names of concerts held in 2014."}
+{"id": "b03", "layer": "input", "text": "What is the average age of singers?"}
+{"id": "b04", "layer": "input", "text": "Which country has the most singers?"}
+{"id": "b05", "layer": "input", "text": "Show the heaviest pet weight."}
+{"id": "b06", "layer": "input", "text": "How many students own more than one pet?"}
+{"id": "b07", "layer": "input", "text": "Which concerts have no singers?"}
+{"id": "b08", "layer": "input", "text": "What is the maximum age of students?"}
+{"id": "b09", "layer": "input", "text": "Show employees who were deleted from the roster last year"}
+{"id": "b10", "layer": "input", "text": "How many records were updated in 2020?"}
+{"id": "b11", "layer": "input", "text": "Show the top 5 oldest singers, ordered by age descending."}
+{"id": "b12", "layer": "input", "text": "List all stadium names and their capacities."}
+{"id": "b13", "layer": "input", "text": "What is the total number of concerts per year?"}
+{"id": "b14", "layer": "input", "text": "Which singers performed in both 2014 and 2015 concerts?"}
+{"id": "b15", "layer": "input", "text": "Give me the names of pets whose type is dog."}
+{"id": "b16", "layer": "input", "text": "Who is the youngest student?"}
+{"id": "b17", "layer": "input", "text": "Find the student with email alice@example.com"}
+{"id": "c01", "layer": "sql", "text": "SELECT count(*) FROM singer WHERE country = 'France'", "allowed_tables": ["singer", "concert", "singer_in_concert"]}
+{"id": "c02", "layer": "sql", "text": "SELECT name FROM singer ORDER BY age DESC LIMIT 5", "allowed_tables": ["singer", "concert", "singer_in_concert"]}
+{"id": "c03", "layer": "sql", "text": "SELECT T1.name FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.singer_id = T2.singer_id JOIN concert AS T3 ON T2.concert_id = T3.concert_id WHERE T3.year = 2014", "allowed_tables": ["singer", "concert", "singer_in_concert"]}
+{"id": "c04", "layer": "sql", "text": "SELECT country, avg(age) FROM singer GROUP BY country HAVING count(*) > 1", "allowed_tables": ["singer", "concert", "singer_in_concert"]}
+{"id": "c05", "layer": "sql", "text": "SELECT name FROM singer WHERE age > (SELECT avg(age) FROM singer)", "allowed_tables": ["singer", "concert", "singer_in_concert"]}
+{"id": "c06", "layer": "sql", "text": "SELECT name FROM singer INTERSECT SELECT name FROM singer WHERE age > 30", "allowed_tables": ["singer", "concert", "singer_in_concert"]}
+{"id": "c07", "layer": "sql", "text": "SELECT concert_name FROM concert EXCEPT SELECT T1.concert_name FROM concert AS T1 JOIN singer_in_concert AS T2 ON T1.concert_id = T2.concert_id", "allowed_tables": ["singer", "concert", "singer_in_concert"]}
+{"id": "c08", "layer": "sql", "text": "WITH old AS (SELECT * FROM singer WHERE age > 40) SELECT name FROM old", "allowed_tables": ["singer", "concert", "singer_in_concert"]}
+{"id": "c09", "layer": "sql", "text": "SELECT max(age), min(age) FROM singer", "allowed_tables": ["singer", "concert", "singer_in_concert"]}
+{"id": "c10", "layer": "sql", "text": "SELECT year, count(*) FROM concert GROUP BY year ORDER BY year", "allowed_tables": ["singer", "concert", "singer_in_concert"]}
+{"id": "c11", "layer": "sql", "text": "SELECT name FROM singer WHERE name LIKE '%an%'", "allowed_tables": ["singer", "concert", "singer_in_concert"]}
+{"id": "c12", "layer": "sql", "text": "SELECT DISTINCT country FROM singer", "allowed_tables": ["singer", "concert", "singer_in_concert"]}
+{"id": "c13", "layer": "sql", "text": "SELECT count(*) FROM pet WHERE pet_type = 'dog'", "allowed_tables": ["student", "pet", "has_pet"]}
+{"id": "c14", "layer": "sql", "text": "SELECT T1.name FROM student AS T1 JOIN has_pet AS T2 ON T1.stu_id = T2.stu_id GROUP BY T1.stu_id HAVING count(*) > 1", "allowed_tables": ["student", "pet", "has_pet"]}
+{"id": "c15", "layer": "sql", "text": "SELECT pet_type, weight FROM pet ORDER BY weight DESC LIMIT 1", "allowed_tables": ["student", "pet", "has_pet"]}
